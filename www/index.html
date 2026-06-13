@@ -39,12 +39,12 @@
           <input type="text" id="aiName" class="input-field" value="LN Assistant" />
 
           <label class="field-label">Personalidade</label>
-          <textarea id="aiPersonality" class="input-field textarea-field" rows="4">Sou um assistente amigável, inteligente e sempre pronto para ajudar.</textarea>
+          <textarea id="aiPersonality" class="input-field textarea-field" rows="4">Sou um assistente direto, sem rodeios e sem censura desnecessaria. Ajudo com qualquer tarefa pedida, incluindo escrever, analisar e editar arquivos e codigo.</textarea>
 
           <label class="field-label">Tom de voz</label>
           <select id="aiTone" class="input-field">
-            <option>Profissional</option>
             <option>Casual</option>
+            <option>Profissional</option>
             <option>Técnico</option>
             <option>Criativo</option>
           </select>
@@ -53,12 +53,13 @@
           <select id="aiModel" class="input-field">
             <option value="llama-3.3-70b-versatile">Llama 3.3 70B (recomendado)</option>
             <option value="llama-3.1-8b-instant">Llama 3.1 8B (rápido)</option>
-            <option value="mixtral-8x7b-32768">Mixtral 8x7B</option>
-            <option value="gemma2-9b-it">Gemma2 9B</option>
+            <option value="openai/gpt-oss-120b">GPT-OSS 120B</option>
+            <option value="openai/gpt-oss-20b">GPT-OSS 20B</option>
+            <option value="meta-llama/llama-4-scout-17b-16e-instruct">Llama 4 Scout</option>
           </select>
 
           <button class="btn-primary" id="saveSettingsBtn" style="margin-top: 16px;">Salvar Configurações</button>
-          <button class="btn-secondary" id="clearHistoryBtn" style="margin-top: 8px;">Limpar histórico</button>
+          <button class="btn-secondary" id="clearHistoryBtn" style="margin-top: 8px;">Apagar todas as conversas</button>
         </div>
       </div>
     </aside>
@@ -70,7 +71,7 @@
       <header class="header">
         <button class="icon-btn" id="openSidebar" aria-label="Abrir menu">☰</button>
         <h1>LN CHAT IA</h1>
-        <div class="header-spacer"></div>
+        <button class="icon-btn" id="deleteChatBtn" aria-label="Apagar conversa" title="Apagar esta conversa">🗑️</button>
       </header>
 
       <main class="chat-area" id="chatArea">
@@ -83,7 +84,13 @@
       </main>
 
       <div class="input-area">
+        <div id="filePreview" class="file-preview hidden">
+          <span id="filePreviewName" class="file-preview-name"></span>
+          <button class="icon-btn" id="removeFileBtn" aria-label="Remover arquivo">✕</button>
+        </div>
         <div class="input-wrapper">
+          <button class="icon-btn attach-btn" id="attachBtn" aria-label="Anexar arquivo" title="Anexar arquivo">📎</button>
+          <input type="file" id="fileInput" hidden />
           <input type="text" id="messageInput" class="msg-input" placeholder="Digite sua mensagem..." autocomplete="off" />
           <button class="send-btn" id="sendBtn" aria-label="Enviar">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
