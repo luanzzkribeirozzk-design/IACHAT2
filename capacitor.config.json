@@ -1,0 +1,10 @@
+{
+  "appId": "com.lnchatia.app",
+  "appName": "LN CHAT IA",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "backgroundColor": "#0a0612",
+  "android": {
+    "backgroundColor": "#0a0612"
+  }
+}

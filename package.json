@@ -1,0 +1,13 @@
+{
+  "name": "ln-chat-ia",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "echo 'static site, nothing to build'"
+  },
+  "devDependencies": {
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/android": "^6.1.2"
+  }
+}

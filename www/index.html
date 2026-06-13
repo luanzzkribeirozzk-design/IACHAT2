@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0612" />
+  <title>LN CHAT IA</title>
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <img src="icon.png" alt="LN CHAT IA" class="logo-icon" />
+        <h2>LN CHAT IA</h2>
+        <button class="icon-btn close-sidebar" id="closeSidebar" aria-label="Fechar menu">✕</button>
+      </div>
+
+      <button class="btn-primary new-chat-btn" id="newChatBtn">
+        <span class="icon">＋</span> Nova Conversa
+      </button>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="history">Histórico</button>
+        <button class="tab" data-tab="settings">Personalizar</button>
+      </div>
+
+      <div class="tab-content">
+        <div class="tab-pane active" id="tab-history">
+          <div id="historyList" class="history-list">
+            <p class="empty-hint">Nenhuma conversa ainda</p>
+          </div>
+        </div>
+
+        <div class="tab-pane" id="tab-settings">
+          <label class="field-label">Nome da IA</label>
+          <input type="text" id="aiName" class="input-field" value="LN Assistant" />
+
+          <label class="field-label">Personalidade</label>
+          <textarea id="aiPersonality" class="input-field textarea-field" rows="4">Sou um assistente amigável, inteligente e sempre pronto para ajudar.</textarea>
+
+          <label class="field-label">Tom de voz</label>
+          <select id="aiTone" class="input-field">
+            <option>Profissional</option>
+            <option>Casual</option>
+            <option>Técnico</option>
+            <option>Criativo</option>
+          </select>
+
+          <label class="field-label">Modelo</label>
+          <select id="aiModel" class="input-field">
+            <option value="llama-3.3-70b-versatile">Llama 3.3 70B (recomendado)</option>
+            <option value="llama-3.1-8b-instant">Llama 3.1 8B (rápido)</option>
+            <option value="mixtral-8x7b-32768">Mixtral 8x7B</option>
+            <option value="gemma2-9b-it">Gemma2 9B</option>
+          </select>
+
+          <button class="btn-primary" id="saveSettingsBtn" style="margin-top: 16px;">Salvar Configurações</button>
+          <button class="btn-secondary" id="clearHistoryBtn" style="margin-top: 8px;">Limpar histórico</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main -->
+    <div class="main">
+      <header class="header">
+        <button class="icon-btn" id="openSidebar" aria-label="Abrir menu">☰</button>
+        <h1>LN CHAT IA</h1>
+        <div class="header-spacer"></div>
+      </header>
+
+      <main class="chat-area" id="chatArea">
+        <div class="welcome" id="welcome">
+          <img src="icon.png" alt="LN CHAT IA" class="welcome-logo" />
+          <h2>Bem-vindo ao LN CHAT IA</h2>
+          <p>Comece uma conversa digitando uma mensagem abaixo.</p>
+        </div>
+        <div class="messages" id="messages"></div>
+      </main>
+
+      <div class="input-area">
+        <div class="input-wrapper">
+          <input type="text" id="messageInput" class="msg-input" placeholder="Digite sua mensagem..." autocomplete="off" />
+          <button class="send-btn" id="sendBtn" aria-label="Enviar">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
